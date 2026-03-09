@@ -2,7 +2,21 @@
 
 ## Description
 
-The MyoWare Muscle Sensor measures muscle activation using electromyography (EMG), which detects the electrical signals sent by the central nervous system to control muscle contraction and relaxation. It provides two output modes: an analog output signal ranging from 0 to 1024 (less to more contracted), and a raw EMG signal with a typical amplitude of 0–10 mV and a frequency range of 50–150 Hz. The sensor operates on a single power supply between 2.9 V and 5.7 V and includes two ground pads. In addition, it has a shield pad, which connects to the circuit’s shielding layer to reduce electrical noise and improve signal stability. To measure electrical activity in muscles, the sensor uses two electrode snaps connected to electrodes placed at the middle and end of the target muscle group, respectively, along with an additional reference electrode cable attached to a nearby non-adjacent muscle or bony area.
+The MyoWare Muscle Sensor measures muscle activation using electromyography (EMG), which detects the electrical signals sent by the central nervous system to control muscle contraction and relaxation. 
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7384930d-4294-4aeb-8a5e-c7a9e03c10ab" width="300">
+</p>
+
+
+It provides two output modes: an analog output signal ranging from 0 to 1024 (less to more contracted), and a raw EMG signal with a typical amplitude of 0–10 mV and a frequency range of 50–150 Hz. The sensor operates on a single power supply between 2.9 V and 5.7 V and includes two ground pads. In addition, it has a shield pad, which connects to the circuit’s shielding layer to reduce electrical noise and improve signal stability. To measure electrical activity in muscles, the sensor uses two electrode snaps connected to electrodes placed at the middle and end of the target muscle group, respectively, along with an additional reference electrode cable attached to a nearby non-adjacent muscle or bony area.
+
+
+<p align="center">
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/cc19a229-3ee9-42e1-98c0-6630e2675402" />
+</p>
+
 
 ## Common Uses
 
@@ -37,10 +51,14 @@ Electromyography is typically used in a medical context to detect muscle disorde
 **Link:**  
 https://projecthub.arduino.cc/luiz_coppini/myoelectric-sensor-controlled-hand-prosthesis-0a3281
 
+ <img src="https://github.com/user-attachments/assets/e7da652a-834f-41dc-ae84-da388d2548b5" width="500">
+
 **Description:**  
 A project that uses the MyoWare Muscle Sensor to control a 3D-printed robotic arm. The muscle sensor measures muscle contraction and relaxation on the user’s forearm. When the analog value it outputs surpasses a certain threshold, the microcontroller activates five micro-servo motors to simulate open grip / close grip in the robotic arm.
 
 ### Virtual Arm Wrestling
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/bd100ab7-5e09-4961-9e26-146e929a094a" />
 
 **Link:**  
 https://www.hackster.io/pvillacres/virtual-arm-wrestling-66597f
@@ -49,6 +67,8 @@ https://www.hackster.io/pvillacres/virtual-arm-wrestling-66597f
 A game that compares the muscle sensor readings of two players. During the game, the two players are given a set amount of time to flex as hard as they can. A PuttY screen and two LEDs display the competition between the players and indicate who is leading.
 
 ### Advanced Gesture Typing Solution
+
+<img width="500"  alt="image" src="https://github.com/user-attachments/assets/929fd331-b3e5-4848-8d63-ffe2373cc1e2" />
 
 **Link:**  
 https://www.hackster.io/holgernavarro/advanced-gesture-typing-solution-1481dd

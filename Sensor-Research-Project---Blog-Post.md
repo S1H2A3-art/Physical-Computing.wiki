@@ -1,5 +1,57 @@
 # MyoWare Muscle Sensor (AT-04-001)
 
+## Demo Video
+
+[![Watch the video](https://img.youtube.com/vi/Hg0Q-aHFhmM/0.jpg)](https://youtu.be/Hg0Q-aHFhmM)
+
+## Reflection
+
+I built a simple program using the MyoWare Muscle Sensor that displays the amount of force I exert with my bicep while flexing. The sensor worked most of the time reliably, and it was very sensitive to even the subtlest changes in muscle activity, making the interaction feel immediate and responsive. However, I found that it was difficult for the sensor to consistently detect intermediate values that don’t jump toward one of the two extremes. This may be adjustable through the gain setting on the sensor, which likely affects how strongly the signal is amplified. The sensor also requires soldering, which can be inconvenient, especially because one of the soldered connections came loose after I got home, and I did not have time to fix it.
+
+One potential idea would be to connect the sensor to p5.js and create visuals that respond immediately to muscle movement, allowing the body to directly interact with an interactive animation or artwork. I have in mind multiple past sketches that I’ve created that would be compatible with this idea. Another interesting direction would be to connect the sensor to a VR system and use different muscle gestures as commands, allowing for more immersive experiences.
+
+## Arduino Code
+
+```
+#include <SPI.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128 // OLED display width, in pixels
+#define SCREEN_HEIGHT 32 // OLED display height, in pixels
+
+#define OLED_RESET     -1 // Reset pin # (or -1 if sharing Arduino reset pin)
+#define SCREEN_ADDRESS 0x3C ///< See datasheet for Address; 0x3D for 128x64, 0x3C for 128x32
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+void setup() {
+  Serial.begin(9600);
+   if(!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    for(;;); // Don't proceed, loop forever
+  }
+  display.clearDisplay();
+display.drawRect(0, 0, display.width()-1, display.height()-1, SSD1306_WHITE);
+display.display();
+}
+
+void loop() {
+  int sensorValue = analogRead(A0);
+  Serial.println(sensorValue);
+  display.clearDisplay();
+display.fillRect(0, 0, map(sensorValue, 0, 1024,0,display.width()), display.height(), SSD1306_WHITE);
+  display.display();
+  delay(50);        
+}
+
+```
+## Schematics
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/368653a5-9e0b-4f8c-9e82-29abdedef245" width="500">
+</p>
+
 ## Description
 
 The MyoWare Muscle Sensor measures muscle activation using electromyography (EMG), which detects the electrical signals sent by the central nervous system to control muscle contraction and relaxation. 
